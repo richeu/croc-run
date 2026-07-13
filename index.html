@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#091c26" />
+  <meta name="description" content="Croc Run — a one-button retro jungle platformer." />
+  <title>Croc Run: Temple of Tides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell" aria-label="Croc Run game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◆</span> CROC RUN</div>
+      <div class="hud" aria-live="polite">
+        <span><small>DIST</small><b id="distance">0000m</b></span>
+        <span><small>SCORE</small><b id="score">000000</b></span>
+        <span class="best-slot"><small>BEST</small><b id="best">0000m</b></span>
+        <span class="combo-slot"><small>COMBO</small><b id="comboText">—</b></span>
+        <span class="seed-slot"><small>SEED</small><b id="seedText">—</b></span>
+        <span class="power-slot" id="powerSlot"><small>POWER</small><b id="powerText">—</b></span>
+      </div>
+      <button id="soundButton" class="icon-button" type="button" aria-label="Toggle sound">♪</button>
+    </header>
+
+    <section class="stage" id="stage">
+      <canvas id="game" width="960" height="540" aria-label="Side-scrolling platform game"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <section class="panel start-panel" id="startPanel">
+        <p class="eyebrow">SUNSET EXPEDITION • 1993</p>
+        <h1>CROC<br><span>RUN</span></h1>
+        <p class="subtitle">TEMPLE OF TIDES</p>
+        <div class="rule"></div>
+        <p class="mission">The river is rising. Keep moving.<br>Trust the crocodiles—briefly.</p>
+        <button class="start-button" id="startButton" type="button"><span>▶</span> START RUN</button>
+        <div class="seed-controls">
+          <button id="dailyButton" type="button">DAILY</button>
+          <input id="seedInput" maxlength="12" aria-label="Expedition seed" placeholder="SEED CODE" autocomplete="off" />
+          <button id="useSeedButton" type="button">RUN SEED</button>
+        </div>
+        <p class="controls-hint"><kbd>HOLD</kbd> HIGH JUMP • <kbd>TAP</kbd> LOW JUMP</p>
+      </section>
+
+      <section class="panel gameover-panel hidden" id="gameoverPanel">
+        <p class="eyebrow" id="gameoverEyebrow">EXPEDITION ENDED</p>
+        <h2 id="gameoverTitle">THE RIVER<br>CLAIMS ANOTHER</h2>
+        <div class="score-card">
+          <span>Distance</span><strong id="finalDistance">0m</strong>
+          <span>Score</span><strong id="finalScore">0</strong>
+          <span>Perfects</span><strong id="finalPerfects">0</strong>
+          <span>Seed</span><strong id="finalSeed">—</strong>
+          <span>Best run</span><strong id="finalBest">0m</strong>
+        </div>
+        <button class="start-button" id="retryButton" type="button"><span>↻</span> RUN AGAIN</button>
+        <button class="secondary-button" id="replaySeedButton" type="button">REPLAY SEED</button>
+      </section>
+
+      <div class="combo-banner hidden" id="comboBanner">PERFECT!</div>
+    </section>
+
+    <button id="jumpButton" class="jump-button" type="button" aria-label="Jump">
+      <span class="jump-icon">↑</span>
+      <span>JUMP</span>
+      <i>SPACE / TAP</i>
+    </button>
+
+    <footer>
+      <span>ONE-BUTTON ADVENTURE</span>
+      <span class="legend"><i class="boot"></i> 5 POWER RELICS &nbsp; <i class="orb"></i> FIND THEM ALL</span>
+    </footer>
+  </main>
+  <script src="course-generator.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
