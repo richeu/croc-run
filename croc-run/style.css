@@ -1,0 +1,170 @@
+:root {
+  --ink: #07171f;
+  --deep: #0a2630;
+  --teal: #0b5660;
+  --aqua: #3cc9b4;
+  --cream: #f8e7b0;
+  --amber: #f1a51d;
+  --orange: #e66b21;
+  --red: #b9322a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%; min-height: 100%; margin: 0;
+  background: var(--ink); color: var(--cream);
+  overscroll-behavior: none; touch-action: manipulation;
+}
+
+body {
+  display: grid; place-items: center; min-height: 100vh; min-height: 100svh;
+  padding: clamp(8px, 2vw, 24px);
+  font-family: "VT323", monospace;
+  background:
+    radial-gradient(circle at 50% 0%, #173b3e 0, transparent 40%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 1px, transparent 1px 4px),
+    #06141b;
+  user-select: none; -webkit-user-select: none;
+}
+
+button { font: inherit; }
+
+.game-shell {
+  width: min(1180px, 100%);
+  filter: drop-shadow(0 24px 50px rgba(0,0,0,.55));
+}
+
+.topbar {
+  min-height: 62px; padding: 10px clamp(12px, 2vw, 24px);
+  display: grid; grid-template-columns: 1fr auto 44px; gap: 20px; align-items: center;
+  background: #081b23; border: 2px solid #34514f; border-bottom: 0;
+  box-shadow: inset 0 -4px #020c11, inset 0 2px #5e6c58;
+}
+
+.brand { font-family: "Press Start 2P", monospace; font-size: clamp(13px, 1.8vw, 20px); color: var(--amber); text-shadow: 3px 3px #7d281f; white-space: nowrap; }
+.brand-mark { color: var(--aqua); font-size: .75em; }
+.hud { display: flex; align-items: center; gap: clamp(12px, 3vw, 42px); }
+.hud span { display: grid; gap: 2px; min-width: 76px; }
+.hud small { color: #789c90; letter-spacing: 2px; font: 8px "Press Start 2P", monospace; }
+.hud b { color: white; font: 17px "VT323", monospace; letter-spacing: 1px; }
+.power-slot b { color: var(--aqua); }
+.combo-slot b { color: var(--amber); }
+.icon-button {
+  width: 40px; height: 40px; border: 2px solid #5d786c; color: var(--cream); background: #102d32;
+  box-shadow: inset -3px -3px #061318, inset 2px 2px #2b5653; cursor: pointer; font-size: 24px;
+}
+.icon-button.muted { color: #6b7670; }
+
+.stage {
+  position: relative; overflow: hidden; border: 2px solid #34514f; background: #0a1d26;
+  aspect-ratio: 16 / 9; cursor: pointer; isolation: isolate;
+}
+
+canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.scanlines { position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: .13; background: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 5px); mix-blend-mode: multiply; }
+.stage::after { content:""; position:absolute; inset:0; z-index:5; pointer-events:none; box-shadow: inset 0 0 50px 12px rgba(2,8,12,.5); }
+
+.panel {
+  position: absolute; z-index: 10; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 5%; background: linear-gradient(90deg, rgba(4,17,22,.84), rgba(4,17,22,.35), rgba(4,17,22,.84));
+  transition: opacity .2s, transform .2s;
+}
+.panel.hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
+.eyebrow { margin: 0 0 14px; color: var(--aqua); font: clamp(7px, 1vw, 11px) "Press Start 2P"; letter-spacing: 2px; }
+h1 { margin: 0; color: var(--cream); font: clamp(42px, 8vw, 88px)/.83 "Press Start 2P"; letter-spacing: -5px; text-shadow: 6px 6px 0 #722622, 10px 10px 0 rgba(0,0,0,.45); transform: skew(-4deg); }
+h1 span { color: var(--amber); }
+.subtitle { margin: 17px 0 0; color: #e87b24; letter-spacing: 7px; font: clamp(9px, 1.4vw, 15px) "Press Start 2P"; text-shadow: 3px 3px #57221f; }
+.rule { width: min(330px, 65%); height: 4px; margin: 20px auto 15px; background: linear-gradient(90deg, transparent, var(--amber), transparent); }
+.mission { margin: 0 0 18px; color: #c4d6bd; font-size: clamp(17px, 2.3vw, 25px); line-height: 1.1; }
+
+.start-button {
+  border: 3px solid #ffd064; padding: 13px 24px; color: #fff6cc; background: #b44321; cursor: pointer;
+  font: clamp(10px, 1.3vw, 14px) "Press Start 2P"; box-shadow: 0 5px 0 #5f1d1b, inset 0 0 0 3px #e66b21;
+  text-shadow: 2px 2px #5d201b; transition: transform .08s, filter .08s;
+}
+.start-button:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.start-button:active { transform: translateY(4px); box-shadow: 0 1px 0 #5f1d1b, inset 0 0 0 3px #e66b21; }
+.secondary-button, .seed-controls button {
+  border: 2px solid #54746a; padding: 8px 12px; color: var(--cream); background: #102d32; cursor: pointer;
+  font: 8px "Press Start 2P"; box-shadow: 0 3px #061318;
+}
+.secondary-button { margin-top: 10px; }
+.seed-controls { display: flex; align-items: stretch; gap: 7px; margin-top: 12px; }
+.seed-controls input {
+  width: 124px; border: 2px solid #54746a; padding: 7px 8px; color: var(--cream); background: #071b23;
+  outline: none; text-transform: uppercase; font: 9px "Press Start 2P";
+}
+.seed-controls input:focus { border-color: var(--amber); }
+.controls-hint { margin: 17px 0 0; color: #9db3a5; font: clamp(7px, .9vw, 10px) "Press Start 2P"; }
+kbd { padding: 4px 6px; background: #102c31; border: 1px solid #54746a; box-shadow: 0 2px #061217; }
+
+.gameover-panel { background: rgba(5,17,22,.82); }
+.gameover-panel h2 { margin: 0 0 18px; color: var(--amber); font: clamp(18px, 4vw, 42px)/1.25 "Press Start 2P"; text-shadow: 4px 4px #762a23; }
+.score-card { width: min(340px, 85%); margin: 0 0 20px; display: grid; grid-template-columns: 1fr auto; gap: 7px 22px; padding: 14px 18px; text-align: left; background: rgba(6,28,34,.92); border: 2px solid #45675d; font-size: 22px; }
+.score-card strong { color: var(--aqua); text-align: right; }
+
+.combo-banner {
+  position: absolute; z-index: 8; left: 24%; top: 31%; transform: translateX(-50%); pointer-events: none;
+  color: #fff2a5; font: 13px "Press Start 2P"; text-shadow: 3px 3px #8e2e22;
+  animation: combo-pop .45s steps(3) both;
+}
+.combo-banner.hidden { display: none; }
+@keyframes combo-pop { 0% { transform: translate(-50%, 12px) scale(.7); opacity: 0; } 35% { transform: translate(-50%, 0) scale(1.15); opacity: 1; } 100% { transform: translate(-50%, -18px); opacity: 0; } }
+
+.jump-button {
+  width: 100%; min-height: 84px; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 13px;
+  border: 3px solid #68441d; color: #2d170b; background: #e9a52a; cursor: pointer; touch-action: none;
+  box-shadow: inset 0 5px #ffd060, inset 0 -7px #9c461f, 0 7px #3b2117;
+  font: clamp(16px, 3vw, 27px) "Press Start 2P"; letter-spacing: 2px;
+}
+.jump-button i { color: #773117; font: 11px "Press Start 2P"; font-style: normal; }
+.jump-button:active, .jump-button.pressed { transform: translateY(5px); box-shadow: inset 0 3px #ffd060, inset 0 -3px #9c461f, 0 2px #3b2117; }
+.jump-icon { display: grid; place-items: center; width: 45px; height: 45px; border: 3px solid #703018; background: #ffd05f; font-size: 31px; }
+
+footer { display: flex; justify-content: space-between; padding: 14px 4px 0; color: #52746c; font: 8px "Press Start 2P"; letter-spacing: 1px; }
+.legend i { display: inline-block; width: 9px; height: 9px; margin-right: 3px; }
+.boot { background: var(--amber); }.orb { background: var(--aqua); border-radius: 50%; }
+
+@media (max-width: 680px) {
+  body { padding: 0; align-content: center; }
+  .game-shell { width: 100%; }
+  .topbar { min-height: 55px; grid-template-columns: 1fr auto 38px; gap: 8px; border-left: 0; border-right: 0; }
+  .brand { font-size: 10px; }
+  .hud { gap: 9px; }
+  .hud span { min-width: 54px; }
+  .hud small { font-size: 6px; letter-spacing: 0; }
+  .hud b { font-size: 14px; }
+  .power-slot { display: none !important; }
+  .seed-slot { display: none !important; }
+  .best-slot { display: none !important; }
+  .icon-button { width: 34px; height: 34px; }
+  .stage { border-left: 0; border-right: 0; }
+  .jump-button { margin: 0; min-height: 92px; border-left: 0; border-right: 0; }
+  .jump-button i { display: none; }
+  footer { display: none; }
+  .mission { display: none; }
+  .seed-controls { margin-top: 8px; }
+  .seed-controls input { width: 100px; font-size: 7px; }
+  .seed-controls button { padding: 7px; font-size: 6px; }
+  .rule { margin: 14px auto; }
+  .controls-hint { margin-top: 13px; }
+  h1 { font-size: clamp(30px, 12vw, 50px); letter-spacing: -3px; text-shadow: 4px 4px 0 #722622, 7px 7px 0 rgba(0,0,0,.45); }
+  .subtitle { margin-top: 11px; font-size: clamp(7px, 2.3vw, 11px); letter-spacing: 3px; }
+  .eyebrow { margin-bottom: 9px; font-size: clamp(6px, 1.8vw, 9px); letter-spacing: 1px; }
+  .start-button { padding: 11px 16px; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  body { padding: 0; }
+  .game-shell { width: min(100%, calc((100vh - 58px) * 16 / 9)); }
+  .topbar { min-height: 38px; padding: 4px 10px; }
+  .brand { font-size: 10px; }
+  .hud small { font-size: 6px; }.hud b { font-size: 13px; }
+  .icon-button { width: 30px; height: 30px; }
+  .jump-button { position: absolute; z-index: 20; right: 16px; bottom: 12px; width: 84px; min-height: 84px; margin: 0; border-radius: 50%; opacity: .88; font-size: 9px; flex-direction: column; gap: 2px; }
+  .jump-icon { border: 0; background: transparent; height: 34px; }
+  .jump-button i, footer { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
